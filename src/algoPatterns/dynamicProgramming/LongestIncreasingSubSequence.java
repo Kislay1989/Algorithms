@@ -1,18 +1,22 @@
 package algoPatterns.dynamicProgramming;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 
 public class LongestIncreasingSubSequence {
 
     public static void main(String[] args) {
-        int[] arr = {3, 4, 5, 1, 2, 3, 4};
-        System.out.println(longestIncreasingSubSequenceBottomUp(arr));
+        int[] arr = {10, 6, 3, 7, 8, 12};
+        //System.out.println(longestIncreasingSubSequenceBottomUp(arr));
+        System.out.println(lengthOfLIS(arr));
 
-        int[] arr2 = {3, 10, 2, 1, 20};
-        System.out.println(longestIncreasingSubSequenceBottomUp(arr2));
+        //int[] arr2 = {3, 10, 2, 1, 20};
+        //System.out.println(longestIncreasingSubSequenceBottomUp(arr2));
 
-        int[] arr3 = {10, 46, 42, 34, 36, 9, 41};
-        System.out.println(longestIncreasingSubSequenceBottomUp(arr3));
+        //int[] arr3 = {10, 46, 42, 34, 36, 9, 41};
+        //System.out.println(longestIncreasingSubSequenceBottomUp(arr3));
 
 
     }
@@ -68,5 +72,27 @@ public class LongestIncreasingSubSequence {
         }
 
         return max;
+    }
+
+    public static int lengthOfLIS(int[] arr) {
+        List<Integer> tails = new ArrayList<>();
+
+        for (int x : arr) {
+            int idx = Collections.binarySearch(tails, x);
+            if (idx < 0) {
+                // To recover insertionPoint when idx < 0
+                idx = -(idx + 1); // Insertion point where tails.get(idx) > x
+            }
+
+            //
+            // Note: if idx >= 0 (duplicate x), replacing at idx keeps strictly increasing order
+            if (idx == tails.size()) {
+                tails.add(x);
+            } else {
+                tails.set(idx, x);
+            }
+        }
+
+        return tails.size();
     }
 }
