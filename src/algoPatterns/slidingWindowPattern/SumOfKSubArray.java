@@ -21,10 +21,10 @@ import java.util.LinkedList;
  * get min/max in O(1) from front
  */
 
-public class SumOfKsubArray {
+public class SumOfKSubArray {
 
 
-    public static int SumOfKSubArray(int[] arr, int k) {
+    public static int sumOfKSubArray(int[] arr, int k) {
         int sum = 0;
 
         // Will maintain the indices of elements in increasing order
@@ -79,6 +79,6 @@ public class SumOfKsubArray {
     public static void main(String args[]) {
         int[] arr = {2, 5, -1, 7, -3, -1, -2};
         int k = 4;
-        System.out.println(SumOfKSubArray(arr, k));
+        System.out.println(sumOfKSubArray(arr, k));
     }
 }
