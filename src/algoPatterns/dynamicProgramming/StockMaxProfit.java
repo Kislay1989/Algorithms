@@ -7,6 +7,9 @@ package algoPatterns.dynamicProgramming;
  * then return 0.
  * <p>
  * Note: Stock must be bought before being sold.
+ * <p>
+ * The key logic here is that while iterating the loop, we always keep track of the minimum possible price.
+ *
  */
 
 public class StockMaxProfit {
@@ -19,11 +22,9 @@ public class StockMaxProfit {
         int minPrice = Integer.MAX_VALUE;
         int maxProfit = 0;
         for (int price : prices) {
-            if (price < minPrice) {
-                minPrice = price;                      // better day to buy
-            } else {
-                maxProfit = Math.max(maxProfit, price - minPrice);  // sell today
-            }
+            minPrice = Math.min(minPrice, price);
+            maxProfit = Math.max(maxProfit, price - minPrice);
+
         }
         return maxProfit;
     }

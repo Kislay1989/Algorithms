@@ -12,6 +12,27 @@ import java.util.List;
 
 public class FirstNegInteger {
 
+    static List<Integer> firstNegativeInt(int[] arr, int k) {
+        int n = arr.length;
+        Deque<Integer> neg = new ArrayDeque<>();   // indices of negatives in the window
+        List<Integer> result = new ArrayList<>();
+
+        for (int i = 0; i < n; i++) {
+            if (arr[i] < 0) {
+                neg.addLast(i);
+            }
+            // front index has slid out of the window [i-k+1, i]
+            if (!neg.isEmpty() && neg.peekFirst() <= i - k) {
+                neg.pollFirst();
+            }
+            // a full window ends at i
+            if (i >= k - 1) {
+                result.add(neg.isEmpty() ? 0 : arr[neg.peekFirst()]);
+            }
+        }
+        return result;
+    }
+
     public static List<Integer> firstNegInt(int[] arr,
                                             int k) {
         Deque<Integer> dq = new ArrayDeque<>();
