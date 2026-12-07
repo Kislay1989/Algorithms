@@ -5,6 +5,11 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ *  A subsequence does not have to be continuous (contiguous). 
+ * You can skip elements as long as the remaining items stay in their original relative order.
+ */
+
 public class LongestIncreasingSubSequence {
 
     public static void main(String[] args) {
