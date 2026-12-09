@@ -6,11 +6,11 @@ package algoPatterns.monotonicStackPattern;
  * Input: arr[] = [60, 20, 50, 40, 10, 50, 60]
  * Output: 100
  * Explanation: We get the maximum area by picking bars 50 and 60. The area is computed (smallest height) * (no. of the picked bars) = 50 * 2 = 100.
- *
+ * <p>
  * The key ideas here are -
  * 1.) Use a stack and stores indices of bars in increasing height order.
  * 2.) Whenever we find a smaller bar, it means bars taller than this cannot extend further right, so we stop to calculate this area
- *
+ * <p>
  * This algorithm is based on the concept of a monotonic stack, which is a stack that maintains its elements in a specific order - increasing .
  * In this case, we will use a monotonic increasing stack to keep track of the indices of the histogram bars.
  * This is similar to next smaller element approach except that here we are iterating from left to right.
@@ -33,30 +33,23 @@ public class HistogramMaxRectangularArea {
         int n = arr.length;
 
         for (int currIndex = 0; currIndex <= n; currIndex++) {
-            // This is done to handle the case when we have reached the end of the array, we need to pop all the remaining elements from stack and calculate area for them as well.
-            // We are adding a dummy bar of height 0 at the end of the histogram as In the stack approach We only calculate area when we find a smaller bar.
+            // The logic - (currIndex == n) is done so that the last index(or bar) also gets processed.
             int currentHeight = (currIndex == n) ? 0 : arr[currIndex];
-
-            while (!stack.isEmpty() && currentHeight < arr[stack.peek()]) {
-                // Larger elements are useless once a smaller one appears → so we remove them and use as height of rectangle and calculate area for them.
-                int top = stack.pop();
-                int height = arr[top];
-
-                int rightIndex = currIndex;
-                int leftIndex = stack.isEmpty() ? -1 : stack.peek();
-                /* Why width = right - left - 1
-                Because:   - right is the first smaller bar on the right (as we stop when currIndex < stack.peek())
-                           - for the left boundary as the stack has indices of bars in increasing order, we compare each stack.peek and if it is bigger than current,
-                                then a rectangle can be formed between them (and area is calculated), this iteration continues until we find a smaller bar on the left (than current height)
-                                and that is the left boundary
-                           rectangle can only exist between them
-                           So usable width is the bars in between.
-                 */
-                int width = stack.isEmpty() ? currIndex : rightIndex - leftIndex - 1;
+            /**
+             * Here, the stack is maintained in increasing order.
+             * when heights[i] <= heights[stack.peek()], the bar on top can't extend to i, so its rectangle ends at i - 1, which becomes the right index
+             * Now for this right index there can be multiple left indices, so we will iterate through left not via the array but via stack,
+             * till we reach the scenario where either stack is empty or stack top element is smaller than the rightmost one.
+             */
+            while (!stack.isEmpty() && arr[stack.peek()] >= currentHeight) {
+                int height = arr[stack.pop()];
+                // When the stack is empty, there is no shorter bar to the left of the popped bar, all bars to left of popped bar are greater.
+                // That means its rectangle can extend all the way back to index 0. For that scenario, left is set as -1.
+                int left = stack.isEmpty() ? -1 : stack.peek();
+                int width = currIndex - left - 1;
                 int area = height * width;
                 maxArea = Math.max(maxArea, area);
             }
-
             stack.push(currIndex);
         }
 
@@ -64,11 +57,11 @@ public class HistogramMaxRectangularArea {
     }
 
     public static void main(String[] args) {
-        //int[] arr = {60, 20, 50, 40, 10, 50, 60};
-        //System.out.println(largestRectangleArea(arr));
+        int[] arr = {60, 20, 50, 40, 10, 50, 60};
+        System.out.println(largestRectangleArea(arr));
 
-        int[] arr2 = {5, 8, 11, 14, 9};
-        System.out.println(largestRectangleArea(arr2));
+        //int[] arr2 = {5, 8, 11, 14, 9};
+        //System.out.println(largestRectangleArea(arr2));
     }
 
 }
