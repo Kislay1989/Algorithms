@@ -20,6 +20,50 @@ public class CountSubMatrix {
         System.out.println(countSquaresWithSumX(matrix, x)); // Output: 4
     }
 
+     public static int countSquares(int[][] matrix, long x) {
+        if (matrix == null || matrix.length == 0 || matrix[0].length == 0) {
+            return 0;
+        }
+        int n = matrix.length;
+        int m = matrix[0].length;
+
+        /* Build prefix sums with a padding row/column of zeros.
+        For each prefix[i, j] = store the sum of the one rectangle from the top-left corner down to matrix[i-1][j-1].
+        Here , the operation, - prefix[i - 1][j - 1] is done as the top-left block gets added twice, 
+        so one copy has to be removed. This is inclusion–exclusion.
+        */
+        long[][] prefix = new long[n + 1][m + 1];
+        for (int i = 1; i <= n; i++) {
+            for (int j = 1; j <= m; j++) {
+                prefix[i][j] = matrix[i - 1][j - 1]
+                        + prefix[i - 1][j]
+                        + prefix[i][j - 1]
+                        - prefix[i - 1][j - 1];
+            }
+        }
+
+        int count = 0;
+        /* (i, j) is the bottom-right corner in prefix coordinates.
+        Here in the operation, we add prefix[i - k][j - k] to prefix[i][j] as after -prefix[i - k][j] and -prefix[i][j - k],
+        the top-left block gets removed twice.
+        */
+        for (int i = 1; i <= n; i++) {
+            for (int j = 1; j <= m; j++) {
+                int maxSize = Math.min(i, j);
+                for (int k = 1; k <= maxSize; k++) {
+                    long sum = prefix[i][j]
+                            - prefix[i - k][j]
+                            - prefix[i][j - k]
+                            + prefix[i - k][j - k];
+                    if (sum == x) {
+                        count++;
+                    }
+                }
+            }
+        }
+        return count;
+    }
+
     public static int countSquaresWithSumX(int[][] matrix, int x) {
         int rows = matrix.length;
         int cols = matrix[0].length;
