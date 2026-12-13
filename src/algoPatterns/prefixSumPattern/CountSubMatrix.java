@@ -9,15 +9,15 @@ public class CountSubMatrix {
     public static void main(String[] args) {
         int x = 10;
         int[][] matrix = {
-                {2,   4,  7,  8,  10},
-                {3,   1,  1,  1,  1},
-                {9,   11, 1,  2,  1},
-                {12, -17, 1,  1,  1}
+                {2, 4, 7, 8, 10},
+                {3, 1, 1, 1, 1},
+                {9, 11, 1, 2, 1},
+                {12, -17, 1, 1, 1}
         };
 
-        //System.out.println(countSquare(matrix, x));
+        System.out.println(countSquare(matrix, x));
 
-        System.out.println(countSquaresWithSumX(matrix, x)); // Output: 4
+        //System.out.println(countSquaresWithSumX(matrix, x)); // Output: 3
     }
 
      public static int countSquares(int[][] matrix, long x) {
@@ -130,23 +130,23 @@ public class CountSubMatrix {
 
         // Try each possible square size
         for (int size = 1; size <= maxSize; size++) {
-            for (int i = 0; i <= colLen - size; i++) {
-                int colIndex = i + size - 1;
+            for (int rowIndex = 0; rowIndex <= colLen - size; rowIndex++) {
+                int colIndex = rowIndex + size - 1;
                 int sum = 0;
 
                 for (int row = 0; row < size - 1; row++) {
-                    sum += rowPrefix[row][colIndex] - (i > 0 ? rowPrefix[row][i - 1] : 0);
+                    sum += rowPrefix[row][colIndex] - (rowIndex > 0 ? rowPrefix[row][rowIndex - 1] : 0);
                 }
 
                 // This loop is for sliding the square down the rows
                 for (int row = size - 1; row < rowLen; row++) {
-                    sum += rowPrefix[row][colIndex] - (i > 0 ? rowPrefix[row][i - 1] : 0);
+                    sum += rowPrefix[row][colIndex] - (rowIndex > 0 ? rowPrefix[row][rowIndex - 1] : 0);
 
                     if (sum == x) {
                         res++;
                     }
 
-                    sum -= rowPrefix[row - size + 1][colIndex] - (i > 0 ? rowPrefix[row - size + 1][i - 1] : 0);
+                    sum -= rowPrefix[row - size + 1][colIndex] - (rowIndex > 0 ? rowPrefix[row - size + 1][rowIndex - 1] : 0);
                 }
             }
         }

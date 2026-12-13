@@ -48,6 +48,9 @@ public class CountSubArrays {
                 res += prefixSums.get(currSum - total);
 
             // Add currSum to the set of prefix sums.
+            // This is done as the same prefix sum can occur several times, for example when a stretch of elements sums to 0
+            // (when the stretch includes both +ve and -ve numbers)
+            // However, the scenario where the same prefix can occur several times will not occur if all the elements are positive .
             prefixSums.put(currSum, prefixSums.getOrDefault(currSum, 0) + 1);
         }
 
