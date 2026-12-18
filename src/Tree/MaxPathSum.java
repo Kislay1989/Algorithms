@@ -8,33 +8,52 @@ public class MaxPathSum {
      */
     public static void main(String[] args) {
 
-        // Constructed binary tree is
-        //          1
-        //        /   \
-        //      2      3
-        //    /  \
-        //  4     5
-        BSTNode root = new BSTNode(1);
+        // Representation of input binary tree:
+        //            10
+        //           /  \
+        //          2    10
+        //         / \    \
+        //        20  1    -25
+        //                 /  \
+        //                3    4
+
+        BSTNode root = new BSTNode(10);
         root.left = new BSTNode(2);
-        root.right = new BSTNode(3);
-        root.left.left = new BSTNode(4);
-        root.left.right = new BSTNode(5);
+        root.right = new BSTNode(10);
+        root.left.left = new BSTNode(20);
+        root.left.right = new BSTNode(1);
+        root.right.right = new BSTNode(-25);
+        root.right.right.left = new BSTNode(3);
+        root.right.right.right = new BSTNode(4);
 
-        int[] res = new int[1];
-        int maxSum = findMaxPathSum(root, res);
-        System.out.println("Max Path Sum: " + maxSum);
+        System.out.println(findMaxSum(root));
     }
 
-    private static int findMaxPathSum(BSTNode root, int[] res) {
-        if (root == null) {
+    // Returns the maximum sum from root to any descendant.
+    public static int maxDown(BSTNode root)
+    {
+        if (root == null)
             return 0;
-        }
 
-        int left = Math.max(0, findMaxPathSum(root.left, res));
-        int right = Math.max(0, findMaxPathSum(root.right, res));
+        int left = Math.max(0, maxDown(root.left));
+        int right = Math.max(0, maxDown(root.right));
 
-        res[0] = Math.max(res[0], left + right + root.data);
-
-        return Math.max(left, right) + root.data;
+        return root.data + Math.max(left, right);
     }
+
+    public static int findMaxSum(BSTNode root)
+    {
+        if (root == null)
+            return Integer.MIN_VALUE;
+
+        int left = Math.max(0, maxDown(root.left));
+        int right = Math.max(0, maxDown(root.right));
+
+        int throughRoot = root.data + left + right;
+
+        return Math.max(throughRoot,
+                Math.max(findMaxSum(root.left), // The sum for root node was found, now the same logic is being checked for left and right subtree
+                        findMaxSum(root.right))); // and check the max path
+    }
+
 }
