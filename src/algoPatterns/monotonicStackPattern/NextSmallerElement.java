@@ -15,13 +15,14 @@ package algoPatterns.monotonicStackPattern;
  */
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Stack;
 
-public class NextSmallerElement {
+    public class NextSmallerElement {
 
-    static ArrayList<Integer> nextSmallerElement(int[] arr) {
+    static List<Integer> nextSmallerElement(int[] arr) {
         int len = arr.length;
-        ArrayList<Integer> result = new ArrayList<>();
+        List<Integer> result = new ArrayList<>();
         Stack<Integer> stack = new Stack<>();
 
         for (int i = 0; i < len; i++) {
@@ -46,7 +47,7 @@ public class NextSmallerElement {
 
     public static void main(String[] args) {
         int[] arr = {4, 8, 5, 2, 25};
-        ArrayList<Integer> res = nextSmallerElement(arr);
+        List<Integer> res = nextSmallerElement(arr);
         System.out.println(res);
     }
 }

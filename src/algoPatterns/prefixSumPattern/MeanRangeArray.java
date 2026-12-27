@@ -3,10 +3,11 @@ package algoPatterns.prefixSumPattern;
 import java.util.ArrayList;
 
 /**
- * You are given an array arr[] consisting of n positive integers and a set of q queries represented by a 2D array queries queries[][]. Each query contains two integers l and r,
- * indicating a range of indices in the array.
+ * You are given an array arr[] consisting of n positive integers and a set of q queries represented by a 2D array queries[][].
+ * Each query contains two integers l and r, indicating a range of indices in the array.
  * <p>
- * For every query, calculate the mean of the elements in the subarray from index l to index r (inclusive). After computing the mean, return its floor value.
+ * For every query, calculate the mean of the elements in the subarray from index l to index r (inclusive).
+ * After computing the mean, return its floor value.
  */
 
 public class MeanRangeArray {

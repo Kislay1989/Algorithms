@@ -9,46 +9,40 @@ import java.util.Arrays;
 
 public class PairsWithDifference {
 
-    public static long countPairs(int[] input, int k) {
-        if (k < 0) return 0;
-
-        int[] arr = input.clone(); // leave the caller's array unchanged
-        Arrays.sort(arr);
+    public int countPairs(int[] arr, int k) {
         int n = arr.length;
-        long count = 0;
+        int cnt = 0;
 
-        if (k == 0) {
-            // every group of c equal values gives c*(c-1)/2 pairs
-            long run = 0;
-            for (int i = 0; i < n; i++) {
-                run = (i > 0 && arr[i] == arr[i - 1]) ? run + 1 : 0;
-                count += run;
-            }
-            return count;
-        }
-
+        Arrays.sort(arr);
         int i = 0, j = 0;
+
         while (j < n) {
-            long diff = (long) arr[j] - arr[i];
-            if (diff < k) {
+            if (arr[j] - arr[i] < k)
                 j++;
-            } else if (diff > k) {
+            else if (arr[j] - arr[i] > k)
                 i++;
-            } else {
-                int a = arr[i], b = arr[j];
-                long countA = 0, countB = 0;
-                while (i < n && arr[i] == a) {
-                    i++;
-                    countA++;
-                }
-                while (j < n && arr[j] == b) {
+            else {
+                int ele1 = arr[i], ele2 = arr[j];
+                int cnt1 = 0, cnt2 = 0;
+                // Count frequency of first element of the pair
+                while (j < n && arr[j] == ele2) {
                     j++;
-                    countB++;
+                    cnt2++;
                 }
-                count += countA * countB;
+                // Count frequency of second element of the pair
+                while (i < n && arr[i] == ele1) {
+                    i++;
+                    cnt1++;
+                }
+                // If both the elements are same, then count of pairs = the number of ways to choose 2 elements among cnt1 elements
+                if (ele1 == ele2)
+                    cnt += (cnt1 * (cnt1 - 1)) / 2;
+                    // If the elements are different, then count of pairs = product of the count of both elements
+                else
+                    cnt += (cnt1 * cnt2);
             }
         }
-        return count;
+        return cnt;
     }
 
 }

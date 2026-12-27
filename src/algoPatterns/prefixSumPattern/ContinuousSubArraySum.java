@@ -41,28 +41,24 @@ public class ContinuousSubArraySum {
      * So S2 - S1 is divisible by k
      */
     public static boolean checkSubArraySum(int[] nums, int k) {
-        Map<Integer, Integer> remainderIndexMap = new HashMap<>();
-        // remainder 0 at index -1 helps handle sub-arrays starting from index 0
-        remainderIndexMap.put(0, -1);
+        // Create a dictionary to store the residual values and their indices
+        HashMap<Integer, Integer> seen = new HashMap<>();
+        seen.put(0, -1);  // Initialize with a dummy value
 
-        int prefixSum = 0;
+        int prefixSum = 0;  // Initialize the prefix sum
 
-        for (int i = 0; i < nums.length; i++) {
-            prefixSum += nums[i];
-            int remainder;
-            if (k != 0) {
-                remainder = prefixSum % k;
-            } else {
-                remainder = prefixSum; // when k = 0, cannot do modulo
+        for (int i = 0; i < nums.length; ++i) {
+            prefixSum += nums[i];  // Calculate the prefix sum
+            int residual = prefixSum % k;  // Calculate the residual value
+
+            // If the same residual value has been seen before and the subarray size is at least 2
+            if (seen.containsKey(residual) && i - seen.get(residual) > 1) {
+                return true;
             }
 
-            if (remainderIndexMap.containsKey(remainder)) {
-                int prevIndex = remainderIndexMap.get(remainder);
-                if (i - prevIndex >= 2) {
-                    return true;
-                }
-            } else {
-                remainderIndexMap.put(remainder, i);
+            // If the residual value is not seen before, add it to the dictionary
+            if (!seen.containsKey(residual)) {
+                seen.put(residual, i);
             }
         }
 
