@@ -5,7 +5,7 @@
       "args": [
         "run",
         "--directory",
-        "/Users/neha/Kislay/Workspace/Algorithms/langchain-course/mcp",
+        "/Users/neha/Kislay/Workspace/Algorithms/agentic-application/mcp",
         "python",
         "server.py"
       ]
