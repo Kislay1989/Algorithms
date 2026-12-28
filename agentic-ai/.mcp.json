@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "mydocs": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "/Users/neha/Kislay/Workspace/Algorithms/langchain-course/mcp",
+        "python",
+        "server.py"
+      ]
+    }
+  }
+}
