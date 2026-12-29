@@ -50,6 +50,8 @@ public class HistogramMaxRectangularArea {
                 int area = height * width;
                 maxArea = Math.max(maxArea, area);
             }
+            // It can be assumed that every bar to the left that is greater the current one has had its area calculated.
+            // Those rectangles can't extend any further right, so they are finished.
             stack.push(currIndex);
         }
 
@@ -57,7 +59,10 @@ public class HistogramMaxRectangularArea {
     }
 
     public static void main(String[] args) {
-        int[] arr = {60, 20, 50, 40, 10, 50, 60};
+        //int[] arr = {60, 20, 50, 40, 10, 50, 60};
+        int[] arr = {1, 2, 3, 4, 5};
+        //int[] arr = {5,4,3,2,1};
+
         System.out.println(largestRectangleArea(arr));
 
         //int[] arr2 = {5, 8, 11, 14, 9};
